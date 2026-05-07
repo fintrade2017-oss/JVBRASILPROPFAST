@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joint Venture Proposal | Global Commercialization</title>
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #0f172a; /* Deep Navy */
+            --secondary-color: #334155; /* Slate */
+            --accent-color: #d97706; /* Amber/Gold */
+            --accent-hover: #b45309;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --spacing-unit: 1rem;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-accent { color: var(--accent-color); }
+
+        /* --- Language Selector Style --- */
+        .language-switcher {
+            position: fixed; /* Fijo en la pantalla */
+            top: 20px;
+            right: 20px;
+            z-index: 9999; /* Por encima de todo */
+        }
+
+        select.lang-select {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            border: 1px solid var(--accent-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            font-weight: 600;
+        }
+
+        /* --- Logo Style --- */
+        .brand-logo {
+            max-height: 100px;
+            width: auto;
+            display: block;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        header {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.9)), 
+                        url('https://picsum.photos/seed/oilrig/1920/1080.jpg') center/cover no-repeat;
+            min-height: 90vh; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .hero-content p.subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content .opportunity-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        /* --- Opportunity Section --- */
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- The Synergy (Split Section) --- */
+        .synergy-section {
+            background-color: var(--bg-white);
+        }
+
+        .synergy-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            text-align: center;
+        }
+
+        .comparison-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        .partner-col {
+            flex: 1;
+            min-width: 300px;
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        .partner-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: block;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .contribution-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .contribution-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .plus-sign {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* --- Association of Equals (50/50) --- */
+        .equal-section {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .equal-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217,119,6,0.1) 0%, rgba(15,23,42,0) 70%);
+        }
+
+        .equal-content h2 { color: white; margin-bottom: 0.5rem; }
+        .equal-content h3 { color: var(--accent-color); font-size: 2.5rem; margin-bottom: 2rem; }
+        
+        .equal-values {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        .value-item strong {
+            display: block;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Process Timeline --- */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 2;
+            border: 4px solid var(--bg-light);
+        }
+
+        .timeline-content {
+            margin-left: 1.5rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            flex-grow: 1;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .timeline-content h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .timeline-content span.duration {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        /* --- CTA Footer --- */
+        footer {
+            background-color: var(--bg-white);
+            border-top: 1px solid #e2e8f0;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .footer-cta {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Mobile Tweaks --- */
+        @media (max-width: 768px) {
+            .brand-logo { max-height: 70px; }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p.subtitle { font-size: 1.1rem; }
+            .comparison-wrapper { flex-direction: column; }
+            .plus-sign { transform: rotate(90deg); margin: 1rem 0; }
+            .equal-values { flex-direction: column; gap: 1.5rem; }
+            .timeline-item { flex-direction: column; align-items: flex-start; }
+            .timeline-content { margin-left: 0; margin-top: 1rem; width: 100%; }
+            .language-switcher { top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Selector -->
+    <div class="language-switcher">
+        <select class="lang-select" id="langSelect">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+        </select>
+    </div>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="container hero-content">
+            <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+            
+            <span class="opportunity-tag" data-i18n="heroTag">The Opportunity: The Global Hydrocarbon Market</span>
+            <h1 data-i18n="heroTitle">Joint Venture Proposal for Global Commercialization</h1>
+            <p class="subtitle" data-i18n="heroSubtitle">Combining Real Assets with Financial Power to Define the Future.</p>
+            <a href="#contact" class="btn" data-i18n="heroBtn">Start the Discussion</a>
+        </div>
+    </header>
+
+    <!-- Context & Opportunity Section -->
+    <section class="section-padding" id="opportunity">
+        <div class="container">
+            <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+                <h2 data-i18n="oppTitle">A World in Motion Demands a Strategic Partner</h2>
+                <p data-i18n="oppDesc">Our goal: To establish the necessary joint ventures in strategic locations of our choosing, to develop the primary business of commercializing refined hydrocarbons on a global scale.</p>
+            </div>
+
+            <div class="opportunity-grid">
+                <div class="card">
+                    <h3>🌍 <span data-i18n="card1Title">Growing Demand</span></h3>
+                    <p data-i18n="card1Desc">Growing and consistent demand for energy worldwide. A market that never stops moving.</p>
+                </div>
+                <div class="card">
+                    <h3>🚛 <span data-i18n="card2Title">Efficient Channels</span></h3>
+                    <p data-i18n="card2Desc">Need for flexible, reliable, and efficient supply channels to meet the pace of modern industry.</p>
+                </div>
+                <div class="card">
+                    <h3>🚀 <span data-i18n="card3Title">New Markets</span></h3>
+                    <p data-i18n="card3Desc">Significant potential to expand into new emerging markets with untapped energy needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Synergy / Contributions Section -->
+    <section class="section-padding synergy-section" id="synergy">
+        <div class="container">
+            <div class="synergy-intro">
+                <h2 data-i18n="synTitle">Our Solution: A Global Trading Platform</h2>
+                <p data-i18n="synDesc">The Synergy: The sum of our strengths creates a formidable market presence.</p>
+            </div>
+
+            <div class="comparison-wrapper">
+                <!-- Propfast Column -->
+                <div class="partner-col propfast">
+                    <span class="partner-logo">Propfast</span>
+                    <h4 data-i18n="col1Header">We Contribute</h4>
+                    <ul class="contribution-list">
+                        <li data-i18n="col1Item1"><strong>Product Access:</strong> Direct sourcing of refined hydrocarbons.</li>
+                        <li data-i18n="col1Item2"><strong>Logistics Infrastructure:</strong> Established shipping and storage capabilities.</li>
+                        <li data-i18n="col1Item3"><strong>Market Knowledge:</strong> Deep expertise in regional dynamics.</li>
+                    </ul>
+                </div>
+
+                <!-- Plus Sign Visual -->
+                <div class="plus-sign">+</div>
+
+                <!-- Holding Brasil Column (Antes Newco/Easybest) -->
+                <div class="partner-col holding-brasil">
+                    <span class="partner-logo" data-i18n="col2Name">Holding Brasil</span>
+                    <h4 data-i18n="col2Header">They Contribute</h4>
+                    <ul class="contribution-list">
+                        <li data-i18n="col2Item1"><strong>Capital:</strong> Financial strength for scaling operations.</li>
+                        <li data-i18n="col2Item2"><strong>Global Network:</strong> International reach and connections.</li>
+                        <li data-i18n="col2Item3"><strong>Trading Experience:</strong> Proven track record in global markets.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Association of Equals Section -->
+    <section class="section-padding equal-section" id="association">
+        <div class="container equal-content">
+            <h2 data-i18n="equalTitle">An Association of Equals</h2>
+            <h3>50% / 50%</h3>
+            <p style="color: #cbd5e1; max-width: 700px; margin: 0 auto;" data-i18n="equalDesc">
+                This is not just a financial structure; it is a statement of intent.
+                We are building a partnership based on mutual trust and a common goal.
+            </p>
+            
+            <div class="equal-values">
+                <div class="value-item">
+                    <strong data-i18n="val1Title">Shared Decisions</strong>
+                    <p data-i18n="val1Desc">Transparent governance</p>
+                </div>
+                <div class="value-item">
+                    <strong data-i18n="val2Title">Shared Risks</strong>
+                    <p data-i18n="val2Desc">Unified commitment</p>
+                </div>
+                <div class="value-item">
+                    <strong data-i18n="val3Title">Shared Rewards</strong>
+                    <p data-i18n="val3Desc">Mutual prosperity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process / Roadmap Section -->
+    <section class="section-padding" id="process">
+        <div class="container">
+            <div class="text-center">
+                <h2 data-i18n="procTitle">The Path Forward</h2>
+                <p style="margin-bottom: 3rem;" data-i18n="procDesc">From Proposal to Reality: A clear and transparent process.</p>
+            </div>
+
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="timeline-item">
+                    <div class="step-number">1</div>
+                    <div class="timeline-content">
+                        <span class="duration" data-i18n="step1Time">1 Week</span>
+                        <h4 data-i18n="step1Title">Non-Disclosure Agreement (NDA)</h4>
+                        <p data-i18n="step1Desc">Formalize confidentiality to ensure open and secure discussions.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-item">
+                    <div class="step-number">2</div>
+                    <div class="timeline-content">
+                        <span class="duration" data-i18n="step2Time">3-4 Weeks</span>
+                        <h4 data-i18n="step2Title">Agreement Negotiation & Signing</h4>
+                        <p data-i18n="step2Desc">Finalizing terms, structure, and legal frameworks for the Joint Venture.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-item">
+                    <div class="step-number">3</div>
+                    <div class="timeline-content">
+                        <span class="duration" data-i18n="step3Time">2-3 Weeks</span>
+                        <h4 data-i18n="step3Title">JV Launch!</h4>
+                        <p data-i18n="step3Desc">Operational kickoff and beginning of commercial activities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Footer -->
+    <footer id="contact">
+        <div class="container footer-cta">
+            <h2 data-i18n="footerTitle">Building the Future Together</h2>
+            <p data-i18n="footerDesc">We are ready to begin. Let's discuss and refine this proposal.</p>
+            <div style="margin-top: 2rem;">
+                <button class="btn" data-i18n="footerBtn">Schedule Next Team Meeting</button>
+            </div>
+            <div style="margin-top: 3rem; font-size: 0.8rem; color: #94a3b8;">
+                <p>&copy; 2026 Propfastinvest Group Ltd. Joint Venture Proposal. Confidential.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                heroTag: "The Opportunity: The Global Hydrocarbon Market",
+                heroTitle: "Joint Venture Proposal for Global Commercialization",
+                heroSubtitle: "Combining Real Assets with Financial Power to Define the Future.",
+                heroBtn: "Start the Discussion",
+                oppTitle: "A World in Motion Demands a Strategic Partner",
+                oppDesc: "Our goal: To establish the necessary joint ventures in strategic locations of our choosing, to develop the primary business of commercializing refined hydrocarbons on a global scale.",
+                card1Title: "Growing Demand",
+                card1Desc: "Growing and consistent demand for energy worldwide. A market that never stops moving.",
+                card2Title: "Efficient Channels",
+                card2Desc: "Need for flexible, reliable, and efficient supply channels to meet the pace of modern industry.",
+                card3Title: "New Markets",
+                card3Desc: "Significant potential to expand into new emerging markets with untapped energy needs.",
+                synTitle: "Our Solution: A Global Trading Platform",
+                synDesc: "The Synergy: The sum of our strengths creates a formidable market presence.",
+                col1Header: "We Contribute",
+                col1Item1: "<strong>Product Access:</strong> Direct sourcing of refined hydrocarbons.",
+                col1Item2: "<strong>Logistics Infrastructure:</strong> Established shipping and storage capabilities.",
+                col1Item3: "<strong>Market Knowledge:</strong> Deep expertise in regional dynamics.",
+                col2Name: "Holding Brasil", // Cambiado de Newco
+                col2Header: "They Contribute",
+                col2Item1: "<strong>Capital:</strong> Financial strength for scaling operations.",
+                col2Item2: "<strong>Global Network:</strong> International reach and connections.",
+                col2Item3: "<strong>Trading Experience:</strong> Proven track record in global markets.",
+                equalTitle: "An Association of Equals",
+                equalDesc: "This is not just a financial structure; it is a statement of intent. We are building a partnership based on mutual trust and a common goal.",
+                val1Title: "Shared Decisions",
+                val1Desc: "Transparent governance",
+                val2Title: "Shared Risks",
+                val2Desc: "Unified commitment",
+                val3Title: "Shared Rewards",
+                val3Desc: "Mutual prosperity",
+                procTitle: "The Path Forward",
+                procDesc: "From Proposal to Reality: A clear and transparent process.",
+                step1Time: "1 Week",
+                step1Title: "Non-Disclosure Agreement (NDA)",
+                step1Desc: "Formalize confidentiality to ensure open and secure discussions.",
+                step2Time: "3-4 Weeks",
+                step2Title: "Agreement Negotiation & Signing",
+                step2Desc: "Finalizing terms, structure, and legal frameworks for the Joint Venture.",
+                step3Time: "2-3 Weeks",
+                step3Title: "JV Launch!",
+                step3Desc: "Operational kickoff and beginning of commercial activities.",
+                footerTitle: "Building the Future Together",
+                footerDesc: "We are ready to begin. Let's discuss and refine this proposal.",
+                footerBtn: "Schedule Next Team Meeting"
+            },
+            es: {
+                heroTag: "La Oportunidad: El Mercado Global de Hidrocarburos",
+                heroTitle: "Propuesta de Joint Venture para Comercialización Global",
+                heroSubtitle: "Combinando Activos Reales con Poder Financiero para Definir el Futuro.",
+                heroBtn: "Iniciar la Conversación",
+                oppTitle: "Un Mundo en Movimiento Exige un Socio Estratégico",
+                oppDesc: "Nuestro objetivo: Establecer las empresas conjuntas necesarias en las ubicaciones estratégicas que elijamos, para desarrollar la actividad principal de comercialización de hidrocarburos refinados a escala global.",
+                card1Title: "Demanda Creciente",
+                card1Desc: "Demanda creciente y constante de energía en todo el mundo. Un mercado que nunca deja de moverse.",
+                card2Title: "Canales Eficientes",
+                card2Desc: "Necesidad de canales de suministro flexibles, fiables y eficientes para satisfacer el ritmo de la industria moderna.",
+                card3Title: "Nuevos Mercados",
+                card3Desc: "Potencial significativo para expandirse a nuevos mercados emergentes con necesidades energéticas inexploradas.",
+                synTitle: "Nuestra Solución: Una Plataforma de Trading Global",
+                synDesc: "La Sinergia: La suma de nuestras fuerzas crea una presencia formidable en el mercado.",
+                col1Header: "Nosotros Aportamos",
+                col1Item1: "<strong>Acceso al Producto:</strong> Abastecimiento directo de hidrocarburos refinados.",
+                col1Item2: "<strong>Infraestructura Logística:</strong> Capacidades de envío y almacenamiento establecidas.",
+                col1Item3: "<strong>Conocimiento del Mercado:</strong> Profunda experiencia en dinámicas regionales.",
+                col2Name: "Holding Brasil", // Cambiado
+                col2Header: "Ellos Aportan",
+                col2Item1: "<strong>Capital:</strong> Fortaleza financiera para escalar operaciones.",
+                col2Item2: "<strong>Red Global:</strong> Alcance internacional y conexiones.",
+                col2Item3: "<strong>Experiencia en Trading:</strong> Trayectoria probada en mercados globales.",
+                equalTitle: "Una Asociación de Iguales",
+                equalDesc: "Esto no es solo una estructura financiera; es una declaración de intenciones. Estamos construyendo una asociación basada en la confianza mutua y un objetivo común.",
+                val1Title: "Decisiones Compartidas",
+                val1Desc: "Gobernanza transparente",
+                val2Title: "Riesgos Compartidos",
+                val2Desc: "Compromiso unificado",
+                val3Title: "Recompensas Compartidas",
+                val3Desc: "Prosperidad mutua",
+                procTitle: "El Camino a Seguir",
+                procDesc: "De la Propuesta a la Realidad: Un proceso claro y transparente.",
+                step1Time: "1 Semana",
+                step1Title: "Acuerdo de Confidencialidad (NDA)",
+                step1Desc: "Formalizar la confidencialidad para asegurar discusiones abiertas y seguras.",
+                step2Time: "3-4 Semanas",
+                step2Title: "Negociación y Firma del Acuerdo",
+                step2Desc: "Finalizar términos, estructura y marcos legales para la Joint Venture.",
+                step3Time: "2-3 Semanas",
+                step3Title: "¡Lanzamiento de la JV!",
+                step3Desc: "Puesta en marcha operativa e inicio de actividades comerciales.",
+                footerTitle: "Construyendo el Futuro Juntos",
+                footerDesc: "Estamos listos para comenzar. Discutamos y refinemos esta propuesta.",
+                footerBtn: "Programar Próxima Reunión de Equipo"
+            },
+            pt: {
+                heroTag: "A Oportunidade: O Mercado Global de Hidrocarbonetos",
+                heroTitle: "Proposta de Joint Venture para Comercialização Global",
+                heroSubtitle: "Combinando Ativos Reais com Poder Financeiro para Definir o Futuro.",
+                heroBtn: "Iniciar a Discussão",
+                oppTitle: "Um Mundo em Movimento Exige um Parceiro Estratégico",
+                oppDesc: "Nosso objetivo: Estabelecer as joint ventures necessárias nas localizações estratégicas de nossa escolha, para desenvolver a atividade primária de comercialização de hidrocarbonetos refinados em escala global.",
+                card1Title: "Demanda Crescente",
+                card1Desc: "Demanda crescente e consistente por energia em todo o mundo. Um mercado que nunca para de se mover.",
+                card2Title: "Canais Eficientes",
+                card2Desc: "Necessidade de canais de suprimento flexíveis, confiáveis e eficientes para acompanhar o ritmo da indústria moderna.",
+                card3Title: "Novos Mercados",
+                card3Desc: "Potencial significativo para expandir para novos mercados emergentes com necessidades energéticas inexploradas.",
+                synTitle: "Nossa Solução: Uma Plataforma de Trading Global",
+                synDesc: "A Sinergia: A soma de nossas forças cria uma presença de mercado formidável.",
+                col1Header: "Nós Contribuímos",
+                col1Item1: "<strong>Acesso ao Produto:</strong> Fornecimento direto de hidrocarbonetos refinados.",
+                col1Item2: "<strong>Infraestrutura Logística:</strong> Capacidades de envio e armazenamento estabelecidas.",
+                col1Item3: "<strong>Conhecimento de Mercado:</strong> Profunda experiência em dinâmicas regionais.",
+                col2Name: "Holding Brasil", // Cambiado
+                col2Header: "Eles Contribuem",
+                col2Item1: "<strong>Capital:</strong> Força financeira para escalar operações.",
+                col2Item2: "<strong>Rede Global:</strong> Alcance internacional e conexões.",
+                col2Item3: "<strong>Experiência em Trading:</strong> Histórico comprovado em mercados globais.",
+                equalTitle: "Uma Associação de Iguais",
+                equalDesc: "Esta não é apenas uma estrutura financeira; é uma declaração de intenções. Estamos construindo uma parceria baseada na confiança mútua e em um objetivo comum.",
+                val1Title: "Decisões Compartilhadas",
+                val1Desc: "Governança transparente",
+                val2Title: "Riscos Compartilhados",
+                val2Desc: "Compromisso unificado",
+                val3Title: "Recompensas Compartilhadas",
+                val3Desc: "Prosperidade mútua",
+                procTitle: "O Caminho a Seguir",
+                procDesc: "Da Proposta à Realidade: Um processo claro e transparente.",
+                step1Time: "1 Semana",
+                step1Title: "Acordo de Confidencialidade (NDA)",
+                step1Desc: "Formalizar a confidencialidade para garantir discussões abertas e seguras.",
+                step2Time: "3-4 Semanas",
+                step2Title: "Negociação e Assinatura do Acordo",
+                step2Desc: "Finalização de termos, estrutura e estruturas legais para a Joint Venture.",
+                step3Time: "2-3 Semanas",
+                step3Title: "Lançamento da JV!",
+                step3Desc: "Início operacional e começo das atividades comerciais.",
+                footerTitle: "Construindo o Futuro Juntos",
+                footerDesc: "Estamos prontos para começar. Vamos discutir e refinar esta proposta.",
+                footerBtn: "Agendar Próxima Reunião da Equipe"
+            }
+        };
+
+        const langSelect = document.getElementById('langSelect');
+
+        function changeLanguage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        langSelect.addEventListener('change', (e) => {
+            changeLanguage(e.target.value);
+        });
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Default to browser language or 'en'
+            const userLang = navigator.language.substring(0, 2);
+            if (translations[userLang]) {
+                langSelect.value = userLang;
+                changeLanguage(userLang);
+            } else {
+                changeLanguage('en');
+            }
+        });
+    </script>
+</body>
+</html>

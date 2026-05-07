@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="document-title">Propuesta de Empresa Conjunta</title>
+    <style>
+        /* --- General Styling & Variables --- */
+        :root {
+            /* Paleta Dorada y Negra */
+            --primary-color: #D4AF37; /* Dorado Metálico */
+            --primary-dark: #B5952F;  /* Dorado más oscuro para hover/bordes si es necesario */
+            --text-color: #111111;    /* Negro suave para texto */
+            --border-color: #D4AF37;  /* Bordes dorados */
+            --light-bg: #fcfcfc;      /* Fondo muy claro para columnas */
+            --body-bg: #121212;       /* Fondo oscuro de la página */
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: var(--body-bg);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 4px; /* Bordes más cuadrados para un look más serio */
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2); /* Sombra sutil dorada */
+            border-top: 5px solid var(--primary-color); /* Línea superior dorada destacada */
+        }
+
+        /* --- Logo Styling --- */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            max-height: 80px; /* Ajusta esto según el tamaño real de tu logo */
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* --- Language Selector --- */
+        .language-selector {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .language-selector label {
+            color: #555;
+            font-weight: 600;
+        }
+
+        .language-selector select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            color: #333;
+            background-color: #fff;
+            outline: none;
+            margin-left: 10px;
+        }
+        
+        .language-selector select:focus {
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+
+        /* --- Content Styling --- */
+        h1, h2, h3 {
+            color: #000; /* Títulos en negro para contraste, o usa var(--primary-color) si quieres todo dorado */
+            /* Alternativa elegante: Usar negro con borde inferior dorado */
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--primary-color); /* El título principal en dorado */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 1.4em;
+            color: #222; /* Subtítulos en negro suave */
+        }
+        
+        h3 {
+             font-size: 1.1em;
+             color: var(--primary-color); /* Títulos de sección en dorado */
+             border-bottom: 1px solid var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .bilingual-section {
+            display: flex;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .column {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .column-left {
+            border-right: 1px solid var(--border-color);
+            background-color: var(--light-bg);
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+            color: #333;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #000; /* Negrita en negro */
+            font-weight: 700;
+        }
+
+        /* --- Copyright Section --- */
+        .copyright-section {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 2px solid var(--primary-color);
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Signature & Notes --- */
+        .signature-area {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signature-block {
+            width: 45%;
+            border-top: 1px solid #000; /* Línea de firma negra */
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .note {
+            font-style: italic;
+            color: #666;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            .bilingual-section {
+                flex-direction: column;
+            }
+            .column-left {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .signature-area {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .signature-block {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Logotipo de la Empresa -->
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo Propfastinvest Group Ltd." class="logo-img">
+        </div>
+
+        <div class="language-selector">
+            <label for="lang-select" id="lang-select-label">Seleccionar Idioma / Select Language: </label>
+            <select id="lang-select" name="lang-select">
+                <option value="es-en">Español / Inglés</option>
+                <option value="es-pt">Español / Portugués</option>
+                <option value="en-pt">Inglés / Portugués</option>
+            </select>
+        </div>
+
+        <h1 id="main-title"></h1>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-1-title"></h3>
+                <p id="section-1-content"></p>
+            </div>
+            <div class="column">
+                <h3 id="section-1-title-alt"></h3>
+                <p id="section-1-content-alt"></p>
+            </div>
+        </div>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-2-title"></h3>
+                <p id="section-2-content"></p>
+            </div>
+            <div class="column">
+                <h3 id="section-2-title-alt"></h3>
+                <p id="section-2-content-alt"></p>
+            </div>
+        </div>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-3-title"></h3>
+                <p id="section-3-content-intro"></p>
+                <ul id="section-3-content-list"></ul>
+            </div>
+            <div class="column">
+                <h3 id="section-3-title-alt"></h3>
+                <p id="section-3-content-intro-alt"></p>
+                <ul id="section-3-content-list-alt"></ul>
+            </div>
+        </div>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-4-title"></h3>
+                <p id="section-4-content-intro"></p>
+                <ul id="section-4-content-list"></ul>
+            </div>
+            <div class="column">
+                <h3 id="section-4-title-alt"></h3>
+                <p id="section-4-content-intro-alt"></p>
+                <ul id="section-4-content-list-alt"></ul>
+            </div>
+        </div>
+        
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-5-title"></h3>
+                <p id="section-5-content-intro"></p>
+                <ol id="section-5-content-list"></ol>
+                <p id="section-5-content-timing"></p>
+            </div>
+            <div class="column">
+                <h3 id="section-5-title-alt"></h3>
+                <p id="section-5-content-intro-alt"></p>
+                <ol id="section-5-content-list-alt"></ol>
+                <p id="section-5-content-timing-alt"></p>
+            </div>
+        </div>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-6-title"></h3>
+                <ul id="section-6-content-list"></ul>
+            </div>
+            <div class="column">
+                <h3 id="section-6-title-alt"></h3>
+                <ul id="section-6-content-list-alt"></ul>
+            </div>
+        </div>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-7-title"></h3>
+                <p id="section-7-content"></p>
+            </div>
+            <div class="column">
+                <h3 id="section-7-title-alt"></h3>
+                <p id="section-7-content-alt"></p>
+            </div>
+        </div>
+
+        <div class="bilingual-section">
+            <div class="column column-left">
+                <h3 id="section-8-title"></h3>
+                <p id="section-8-content"></p>
+            </div>
+            <div class="column">
+                <h3 id="section-8-title-alt"></h3>
+                <p id="section-8-content-alt"></p>
+            </div>
+        </div>
+
+        <div class="signature-area">
+            <div class="signature-block">
+                <p id="signature-a-title"></p>
+                <p>_________________________<br>
+                [Nombre y Cargo]<br>
+                [Nombre del Holding Brasil]</p>
+            </div>
+            <div class="signature-block">
+                <p id="signature-b-title"></p>
+                <p>_________________________<br>
+                [Nombre y Cargo]<br>
+                [Nombre de tu Empresa]</p>
+            </div>
+        </div>
+
+        <p class="note" id="footer-note"></p>
+
+        <!-- Incorporación del Copyright 2026 -->
+        <div class="copyright-section">
+            &copy; 2026 Propfastinvest Group Ltd.
+        </div>
+
+    </div>
+
+    <script>
+        // Translation object containing all text for each language
+        const translations = {
+            es: {
+                title: "Propuesta de Empresa Conjunta para la Comercialización de Productos Refinados",
+                langSelectLabel: "Seleccionar Idioma / Select Language: ",
+                section1: { title: "1. Partes Involucradas", content: "<strong>Parte A (Brasil):</strong> [Nombre del Holding Brasil], con domicilio en [Dirección].<br><strong>Parte B (Europa):</strong> [Nombre de tu Empresa], con domicilio en [Dirección]." },
+                section2: { 
+                    title: "2. Objetivo de la Empresa Conjunta", 
+                    content: "Constituir las **empresas conjuntas necesarias** en las **localizaciones estratégicas que se elijan**, para desarrollar la actividad primaria de comercialización de hidrocarburos refinados a nivel global. Esta estructura flexible permitirá aprovechar las oportunidades de mercado en cualquier región, combinando los activos de la Parte B con la capacidad financiera y red de la Parte A para maximizar el crecimiento y la rentabilidad." 
+                },
+                section3: { 
+                    title: "3. Aportaciones y Estructura de la JV", 
+                    intro: "La creación de la JV se basará en aportaciones estratégicas y complementarias:",
+                    list: [
+                        "<strong>Aportaciones de la Parte A (Know-how & Recursos):</strong><ul><li><strong>Capital:</strong> Aportación financiera para la capitalización inicial y operaciones de trading.</li><li><strong>Red Global:</strong> Acceso a su red de clientes y socios comerciales a nivel mundial, especialmente en América Latina.</li><li><strong>Experiencia en Trading:</strong> Know-how en la gestión de riesgos, financiación de operaciones y logística a gran escala.</li></ul>",
+                        "<strong>Aportaciones de la Parte B (Know-how & Recursos):</strong><ul><li><strong>Acceso a Producto:</strong> Volumen garantizado de productos refinados (gasolinas, diésel, fuelóleo, etc.) procedentes de sus activos de refinería asociados.</li><li><strong>Infraestructura Logística:</strong> Acceso a terminales de almacenamiento estratégicos y conexiones a redes logísticas (ferrocarril, carretera, muelle propio).</li><li><strong>Conocimiento del Mercado:</strong> Expertise en regulación, calidad de producto y relaciones con clientes clave en diversas regiones.</li></ul>",
+                        "<strong>Estructura de Capital Propuesta:</strong> 50% Parte A, 50% Parte B. *(Esta estructura equitativa refleja el compromiso y la confianza mutua entre ambas partes)*."
+                    ]
+                },
+                section4: {
+                    title: "4. Gobierno y Operaciones",
+                    intro: "La JV será operada como una entidad de trading independiente y profesional:",
+                    list: [
+                        "<strong>Junta Directiva:</strong> Compuesta por 5 miembros; 3 nombrados por la Parte A y 2 por la Parte B. Las decisiones estratégicas requerirán una mayoría cualificada.",
+                        "<strong>Gerencia:</strong><ul><li><strong>CEO:</strong> Nombrado por la Parte A, responsable de la estrategia global y la gestión financiera.</li><li><strong>Director Comercial (CCO):</strong> Nombrado por la Parte B, responsable de las ventas, logística y relaciones con clientes.</li></ul>",
+                        "<strong>Sede Central:</strong> Se propone una sede en un hub financiero neutral como Zurich o Ginebra para optimizar la gestión global."
+                    ]
+                },
+                section5: {
+                    title: "5. Flujo de Trabajo y Timings",
+                    intro: "El proceso para la formación de la JV se estructurará de la siguiente manera:",
+                    list: [
+                        "<strong>Acuerdo de Confidencialidad (1 semana):</strong> Firma de un NDA para proteger la información sensible intercambiada.",
+                        "<strong>Negociación y Firma del Acuerdo de JV (3-4 semanas):</strong> Redacción y firma del contrato definitivo de la Joint Venture.",
+                        "<strong>Operacionalización (2-3 semanas):</strong> Constitución legal, puesta en marcha de la sede y contratación del personal clave."
+                    ],
+                    timing: "<strong>Tiempo total estimado para la creación de la JV: 6 a 8 semanas.</strong>"
+                },
+                section6: {
+                    title: "6. Marco Financiero y Legal",
+                    list: [
+                        "<strong>Capitalización Inicial:</strong> [Cantidad] EUR/USD.",
+                        "<strong>Modelo de Negocio:</strong> La JV comprará los productos a la Parte B (o a sus refinerías asociadas) a un precio de transferencia acordado y los comercializará, obteniendo un margen de beneficio.",
+                        "<strong>Distribución de Beneficios:</strong> Según la participación en el capital de la JV.",
+                        "<strong>Jurisdicción y Ley Aplicable:</strong> Se propone la jurisdicción de las leyes de Suiza para la JV, dada su estabilidad y neutralidad en el comercio de commodities."
+                    ]
+                },
+                section7: { title: "7. Confidencialidad", content: "Esta propuesta y toda la información intercambiada es estrictamente confidencial. Ambas partes se comprometen a no divulgarla y a usarla exclusivamente para la evaluación de esta Empresa Conjunta." },
+                section8: { title: "8. Próximos Pasos", content: "Esperamos con gran interés sus comentarios para poder avanzar. Proponemos agendar una videoconferencia entre los equipos directivos la próxima semana para presentar esta oportunidad en mayor detalle." },
+                signature: { a: "Por la Parte A (Brasil)", b: "Por la Parte B (Europa)" },
+                footer: "Este documento es una propuesta no vinculante destinada a facilitar las negociaciones. La formación definitiva de la Empresa Conjunta estará sujeta a la ejecución de acuerdos legales formales y a la finalización satisfactoria de la debida diligencia."
+            },
+            en: {
+                title: "Joint Venture Proposal for Refined Products Commercialization",
+                langSelectLabel: "Select Language / Seleccionar Idioma: ",
+                section1: { title: "1. Parties Involved", content: "<strong>Party A (Brazil):</strong> [Name of Brazilian Holding], located at [Address].<br><strong>Party B (Europe):</strong> [Name of Your Company], located at [Address]." },
+                section2: { 
+                    title: "2. Objective of the Joint Venture", 
+                    content: "To establish the **necessary joint ventures** in **strategic locations of our choosing**, to develop the primary business of commercializing refined hydrocarbons on a global scale. This flexible structure will allow us to capitalize on market opportunities in any region, combining Party B's assets with Party A's financial capacity and global network to maximize growth and profitability." 
+                },
+                section3: {
+                    title: "3. Contributions and JV Structure",
+                    intro: "The formation of the JV will be based on strategic and complementary contributions:",
+                    list: [
+                        "<strong>Contributions from Party A (Know-how & Resources):</strong><ul><li><strong>Capital:</strong> Financial contribution for initial capitalization and trading operations.</li><li><strong>Global Network:</strong> Access to its global network of clients and commercial partners, especially in Latin America.</li><li><strong>Trading Expertise:</strong> Know-how in risk management, operations financing, and large-scale logistics.</li></ul>",
+                        "<strong>Contributions from Party B (Know-how & Resources):</strong><ul><li><strong>Product Access:</strong> Guaranteed volume of refined products (gasoline, diesel, fuel oil, etc.) from its associated refinery assets.</li><li><strong>Logistical Infrastructure:</strong> Access to strategic storage terminals and connections to logistics networks (rail, road, private jetty).</li><li><strong>Market Knowledge:</strong> Expertise in regulation, product quality, and relationships with key clients in various regions.</li></ul>",
+                        "<strong>Proposed Capital Structure:</strong> 50% Party A, 50% Party B. *(This equitable structure reflects the commitment and mutual trust between both parties)*."
+                    ]
+                },
+                section4: {
+                    title: "4. Governance and Operations",
+                    intro: "The JV will operate as an independent and professional trading entity:",
+                    list: [
+                        "<strong>Board of Directors:</strong> Composed of 5 members; 3 appointed by Party A and 2 by Party B. Strategic decisions will require a qualified majority.",
+                        "<strong>Management:</strong><ul><li><strong>CEO:</strong> Appointed by Party A, responsible for global strategy and financial management.</li><li><strong>Chief Commercial Officer (CCO):</strong> Appointed by Party B, responsible for sales, logistics, and client relations.</li></ul>",
+                        "<strong>Headquarters:</strong> A headquarters in a neutral financial hub like Zurich or Geneva is proposed to optimize global management."
+                    ]
+                },
+                section5: {
+                    title: "5. Workflow & Timings",
+                    intro: "The process for forming the JV will be structured as follows:",
+                    list: [
+                        "<strong>Non-Disclosure Agreement (1 week):</strong> Signing of an NDA to protect sensitive exchanged information.",
+                        "<strong>JV Agreement Negotiation & Signing (3-4 weeks):</strong> Drafting and signing of the definitive Joint Venture contract.",
+                        "<strong>Operationalization (2-3 weeks):</strong> Legal incorporation, setting up of the headquarters, and hiring of key personnel."
+                    ],
+                    timing: "<strong>Estimated total time for JV creation: 6 to 8 weeks.</strong>"
+                },
+                section6: {
+                    title: "6. Financial and Legal Framework",
+                    list: [
+                        "<strong>Initial Capitalization:</strong> [Amount] EUR/USD.",
+                        "<strong>Business Model:</strong> The JV will purchase products from Party B (or its associated refineries) at an agreed transfer price and commercialize them, earning a profit margin.",
+                        "<strong>Profit Distribution:</strong> In accordance with the shareholding in the JV.",
+                        "<strong>Jurisdiction and Governing Law:</strong> The jurisdiction of Swiss law for the JV is proposed, given its stability and neutrality in commodity trading."
+                    ]
+                },
+                section7: { title: "7. Confidentiality", content: "This proposal and all exchanged information are strictly confidential. Both parties commit not to disclose it and to use it exclusively for the evaluation of this Joint Venture." },
+                section8: { title: "8. Next Steps", content: "We look forward to your feedback to move forward. We propose scheduling a video conference between the management teams next week to present this opportunity in greater detail." },
+                signature: { a: "For Party A (Brazil)", b: "For Party B (Europe)" },
+                footer: "This document is a non-binding proposal intended to facilitate negotiations. The definitive formation of the Joint Venture will be subject to the execution of formal legal agreements and the satisfactory completion of due diligence."
+            },
+            pt: {
+                title: "Proposta de Joint Venture para Comercialização de Produtos Refinados",
+                langSelectLabel: "Selecionar Idioma / Select Language: ",
+                section1: { title: "1. Partes Envolvidas", content: "<strong>Parte A (Brasil):</strong> [Nome do Holding Brasileiro], com sede em [Endereço].<br><strong>Parte B (Europa):</strong> [Nome da Sua Empresa], com sede em [Endereço]." },
+                section2: { 
+                    title: "2. Objetivo da Joint Venture", 
+                    content: "Constituir as **joint ventures necessárias** nas **localizações estratégicas escolhidas**, para desenvolver a atividade primária de comercialização de hidrocarbonetos refinados em escala global. Esta estrutura flexível permitirá aproveitar as oportunidades de mercado em qualquer região, combinando os ativos da Parte B com a capacidade financeira e a rede da Parte A para maximizar o crescimento e a rentabilidade." 
+                },
+                section3: {
+                    title: "3. Contribuições e Estrutura da JV",
+                    intro: "A criação da JV será baseada em contribuições estratégicas e complementares:",
+                    list: [
+                        "<strong>Contribuições da Parte A (Know-how & Recursos):</strong><ul><li><strong>Capital:</strong> Contribuição financeira para a capitalização inicial e operações de trading.</li><li><strong>Rede Global:</strong> Acesso à sua rede de clientes e parceiros comerciais em nível mundial, especialmente na América Latina.</li><li><strong>Experiência em Trading:</strong> Know-how em gestão de riscos, financiamento de operações e logística em grande escala.</li></ul>",
+                        "<strong>Contribuições da Parte B (Know-how & Recursos):</strong><ul><li><strong>Acesso ao Produto:</strong> Volume garantido de produtos refinados (gasolina, diesel, fuel oil, etc.) provenientes de seus ativos de refinaria associados.</li><li><strong>Infraestrutura Logística:</strong> Acesso a terminais de armazenamento estratégicos e conexões com redes logísticas (ferrovia, rodovia, pier privado).</li><li><strong>Conhecimento de Mercado:</strong> Expertise em regulação, qualidade do produto e relacionamentos com clientes-chave em diversas regiões.</li></ul>",
+                        "<strong>Estrutura de Capital Proposta:</strong> 50% Parte A, 50% Parte B. *(Esta estrutura equitativa reflete o compromisso e a confiança mútua entre ambas as partes)*."
+                    ]
+                },
+                section4: {
+                    title: "4. Governança e Operações",
+                    intro: "A JV operará como uma entidade de trading independente e profissional:",
+                    list: [
+                        "<strong>Conselho de Administração:</strong> Composto por 5 membros; 3 nomeados pela Parte A e 2 pela Parte B. As decisões estratégicas exigirão maioria qualificada.",
+                        "<strong>Gestão:</strong><ul><li><strong>CEO:</strong> Nomeado pela Parte A, responsável pela estratégia global e gestão financeira.</li><li><strong>Diretor Comercial (CCO):</strong> Nomeado pela Parte B, responsável pelas vendas, logística e relações com clientes.</li></ul>",
+                        "<strong>Sede:</strong> Propõe-se uma sede em um centro financeiro neutro como Zurique ou Genebra para otimizar a gestão global."
+                    ]
+                },
+                section5: {
+                    title: "5. Fluxo de Trabalho e Prazos",
+                    intro: "O processo para a formação da JV será estruturado da seguinte forma:",
+                    list: [
+                        "<strong>Acordo de Confidencialidade (1 semana):</strong> Assinatura de um NDA para proteger as informações sensíveis trocadas.",
+                        "<strong>Negociação e Assinatura do Acordo de JV (3-4 semanas):</strong> Redação e assinatura do contrato definitivo da Joint Venture.",
+                        "<strong>Operacionalização (2-3 semanas):</strong> Constituição legal, instalação da sede e contratação do pessoal-chave."
+                    ],
+                    timing: "<strong>Tempo total estimado para a criação da JV: 6 a 8 semanas.</strong>"
+                },
+                section6: {
+                    title: "6. Marco Financeiro e Legal",
+                    list: [
+                        "<strong>Capitalização Inicial:</strong> [Quantidade] EUR/USD.",
+                        "<strong>Modelo de Negócio:</strong> A JV comprará os produtos da Parte B (ou de suas refinarias associadas) a um preço de transferência acordado e os comercializará, obtendo uma margem de lucro.",
+                        "<strong>Distribuição de Lucros:</strong> De acordo com a participação no capital da JV.",
+                        "<strong>Jurisdição e Lei Aplicável:</strong> Propõe-se a jurisdição das leis da Suíça para a JV, dada a sua estabilidade e neutralidade no comércio de commodities."
+                    ]
+                },
+                section7: { title: "7. Confidencialidade", content: "Esta proposta e todas as informações trocadas são estritamente confidenciais. Ambas as partes comprometem-se a não divulgá-las e a utilizá-las exclusivamente para a avaliação desta Joint Venture." },
+                section8: { title: "8. Próximos Passos", content: "Aguardamos com grande interesse os seus comentários para podermos avançar. Propomos agendar uma videoconferência entre as equipes de gestão na próxima semana para apresentar esta oportunidade com mais detalhes." },
+                signature: { a: "Pela Parte A (Brasil)", b: "Pela Parte B (Europa)" },
+                footer: "Este documento é uma proposta não vinculante destinada a facilitar as negociações. A formação definitiva da Joint Venture estará sujeita à execução de acordos legais formais e à conclusão satisfatória da devida diligência."
+            }
+        };
+
+        // Function to update the page content based on selected languages
+        function updatePage() {
+            const select = document.getElementById('lang-select');
+            const langPair = select.value.split('-');
+            const lang1 = langPair[0];
+            const lang2 = langPair[1];
+
+            const t1 = translations[lang1];
+            const t2 = translations[lang2];
+
+            // Update meta title
+            document.title = t1.title;
+
+            // Update main content
+            document.getElementById('main-title').innerHTML = t1.title + '<br>' + t2.title;
+            
+            document.getElementById('section-1-title').innerText = t1.section1.title;
+            document.getElementById('section-1-content').innerHTML = t1.section1.content;
+            document.getElementById('section-1-title-alt').innerText = t2.section1.title;
+            document.getElementById('section-1-content-alt').innerHTML = t2.section1.content;
+
+            document.getElementById('section-2-title').innerText = t1.section2.title;
+            document.getElementById('section-2-content').innerHTML = t1.section2.content;
+            document.getElementById('section-2-title-alt').innerText = t2.section2.title;
+            document.getElementById('section-2-content-alt').innerHTML = t2.section2.content;
+
+            document.getElementById('section-3-title').innerText = t1.section3.title;
+            document.getElementById('section-3-content-intro').innerText = t1.section3.intro;
+            document.getElementById('section-3-content-list').innerHTML = t1.section3.list.join('');
+            document.getElementById('section-3-title-alt').innerText = t2.section3.title;
+            document.getElementById('section-3-content-intro-alt').innerText = t2.section3.intro;
+            document.getElementById('section-3-content-list-alt').innerHTML = t2.section3.list.join('');
+            
+            document.getElementById('section-4-title').innerText = t1.section4.title;
+            document.getElementById('section-4-content-intro').innerText = t1.section4.intro;
+            document.getElementById('section-4-content-list').innerHTML = t1.section4.list.join('');
+            document.getElementById('section-4-title-alt').innerText = t2.section4.title;
+            document.getElementById('section-4-content-intro-alt').innerText = t2.section4.intro;
+            document.getElementById('section-4-content-list-alt').innerHTML = t2.section4.list.join('');
+
+            document.getElementById('section-5-title').innerText = t1.section5.title;
+            document.getElementById('section-5-content-intro').innerText = t1.section5.intro;
+            document.getElementById('section-5-content-list').innerHTML = t1.section5.list.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('section-5-content-timing').innerHTML = t1.section5.timing;
+            document.getElementById('section-5-title-alt').innerText = t2.section5.title;
+            document.getElementById('section-5-content-intro-alt').innerText = t2.section5.intro;
+            document.getElementById('section-5-content-list-alt').innerHTML = t2.section5.list.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('section-5-content-timing-alt').innerHTML = t2.section5.timing;
+
+            document.getElementById('section-6-title').innerText = t1.section6.title;
+            document.getElementById('section-6-content-list').innerHTML = t1.section6.list.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('section-6-title-alt').innerText = t2.section6.title;
+            document.getElementById('section-6-content-list-alt').innerHTML = t2.section6.list.map(item => `<li>${item}</li>`).join('');
+
+            document.getElementById('section-7-title').innerText = t1.section7.title;
+            document.getElementById('section-7-content').innerText = t1.section7.content;
+            document.getElementById('section-7-title-alt').innerText = t2.section7.title;
+            document.getElementById('section-7-content-alt').innerText = t2.section7.content;
+
+            document.getElementById('section-8-title').innerText = t1.section8.title;
+            document.getElementById('section-8-content').innerText = t1.section8.content;
+            document.getElementById('section-8-title-alt').innerText = t2.section8.title;
+            document.getElementById('section-8-content-alt').innerText = t2.section8.content;
+
+            document.getElementById('signature-a-title').innerText = t1.signature.a;
+            document.getElementById('signature-b-title').innerText = t1.signature.b;
+            
+            document.getElementById('footer-note').innerHTML = t1.footer + '<br>' + t2.footer;
+        }
+
+        // Event listener for the language selector
+        document.getElementById('lang-select').addEventListener('change', updatePage);
+
+        // Initial page load update
+        document.addEventListener('DOMContentLoaded', updatePage);
+
+    </script>
+</body>
+</html>

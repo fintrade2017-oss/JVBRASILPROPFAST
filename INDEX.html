@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propfastinvest Group Ltd - Portal</title>
+    <style>
+        /* --- CONFIGURACIÓN DE VARIABLES --- */
+        :root {
+            --color-bg: #0f172a; 
+            --color-card: rgba(30, 41, 59, 0.85); 
+            --color-gold: #d4af37; 
+            --color-gold-hover: #b5952f;
+            --color-text: #f8fafc;
+            --color-text-muted: #cbd5e1;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-serif: 'Georgia', serif;
+            --transition-speed: 0.4s;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(rgba(15, 23, 42, 0.80), rgba(15, 23, 42, 0.85)), url('foto.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--color-text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; 
+            background-color: var(--color-bg);
+        }
+
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+        }
+
+        select.lang-select {
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            padding: 20px;
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        #welcome-section {
+            text-align: center;
+            max-width: 800px;
+            transition: opacity 0.5s;
+        }
+
+        .logo-container {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 30px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .logo-img { width: 100%; height: 100%; object-fit: contain; }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--color-gold);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 15px rgba(0,0,0,1); 
+        }
+
+        .intro-text {
+            color: #fff;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-size: 1.2rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid var(--color-gold);
+            color: var(--color-gold);
+            padding: 16px 45px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover { background: var(--color-gold); color: #000; }
+
+        .btn-primary { background: var(--color-gold); color: #000; }
+
+        #video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .video-wrapper { width: 90%; max-width: 1000px; background: #000; }
+        video { width: 100%; display: block; max-height: 80vh; }
+
+        #dashboard-section {
+            display: none;
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .doc-card {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .doc-card:hover { border-color: var(--color-gold); transform: translateY(-5px); transition: 0.3s; }
+
+        #iframe-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--color-bg);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .iframe-header {
+            height: 60px; background: #020617;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        iframe { flex: 1; width: 100%; border: none; background: white; }
+
+        footer { text-align: center; padding: 20px; font-size: 0.8rem; color: gray; position: absolute; bottom: 0; width: 100%; }
+
+    </style>
+</head>
+<body>
+
+    <div class="language-switcher">
+        <select class="lang-select" id="langSelect">
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <main>
+        <section id="welcome-section">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo" class="logo-img">
+            </div>
+            <h1 class="brand-name" data-i18n="companyName">Propfastinvest Group Ltd.</h1>
+            <p class="intro-text" data-i18n="introText">
+                Bienvenido al portal exclusivo para el Nuevo Socio. <br>
+                Le invitamos a ver primero el perfil de la sociedad.
+            </p>
+            <button class="btn btn-primary" id="btn-start" data-i18n="btnStart">Ver Perfil de la Sociedad</button>
+        </section>
+
+        <div id="video-overlay">
+            <div class="video-wrapper">
+                <video id="societyVideo" controls playsinline>
+                    <source src="video/video.mp4" type="video/mp4">
+                    Tu navegador no soporta video.
+                </video>
+            </div>
+            <div style="margin-top:20px;">
+                <button class="btn" id="btn-continue" data-i18n="btnContinue">Continuar a Propuestas</button>
+            </div>
+        </div>
+
+        <section id="dashboard-section">
+            <h2 data-i18n="docTitle">Documentación para el INVERSOR</h2>
+            <div class="links-grid">
+                <article class="doc-card" id="card-proposal1">
+                    <h3 data-i18n="proposal1Title">Propuesta Principal</h3>
+                    <p data-i18n="proposal1Desc">Propuesta comercial detallada.</p>
+                    <span class="btn" style="margin-top:20px; border-style:dashed;" data-i18n="btnView">Ver Documento</span>
+                </article>
+                <article class="doc-card" id="card-proposal2">
+                    <h3 data-i18n="proposal2Title">Propuesta de Inversión</h3>
+                    <p data-i18n="proposal2Desc">Términos financieros y estratégicos.</p>
+                    <span class="btn" style="margin-top:20px; border-style:dashed;" data-i18n="btnView">Ver Documento</span>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div id="iframe-overlay">
+        <div class="iframe-header">
+            <span style="color:white" data-i18n="companyName">Propfastinvest</span>
+            <button class="btn" style="padding: 5px 15px; font-size: 0.8rem;" id="btn-back" data-i18n="btnBack">Volver</button>
+        </div>
+        <iframe id="content-frame"></iframe>
+    </div>
+
+    <script>
+        const translations = {
+            es: {
+                companyName: "Propfastinvest Group Ltd.",
+                introText: "Bienvenido al portal exclusivo para el Nuevo Socio.<br>Le invitamos a ver primero el perfil de la sociedad.",
+                btnStart: "Ver Perfil de la Sociedad",
+                btnContinue: "Continuar a Propuestas",
+                docTitle: "Documentación para el INVERSOR",
+                proposal1Title: "Propuesta Principal",
+                proposal1Desc: "Propuesta comercial detallada. Visión general del proyecto.",
+                proposal2Title: "Propuesta de Inversión",
+                proposal2Desc: "Documento formal sobre la alianza estratégica.",
+                btnView: "Ver Documento",
+                btnBack: "Volver al Menú"
+            },
+            pt: {
+                companyName: "Propfastinvest Group Ltd.",
+                introText: "Bem-vindo ao portal exclusivo para o Novo Parceiro.<br>Convidamos você a ver primeiro o perfil da empresa.",
+                btnStart: "Ver Perfil da Empresa",
+                btnContinue: "Continuar para Propostas",
+                docTitle: "Documentação para o INVESTIDOR",
+                proposal1Title: "Proposta Principal",
+                proposal1Desc: "Proposta comercial detalhada. Visão geral do projeto.",
+                proposal2Title: "Proposta de Investimento",
+                proposal2Desc: "Documento formal sobre a aliança estratégica.",
+                btnView: "Visualizar Documento",
+                btnBack: "Voltar ao Menu"
+            },
+            en: {
+                companyName: "Propfastinvest Group Ltd.",
+                introText: "Welcome to the exclusive portal for the New Partner.<br>We invite you to view the society profile first.",
+                btnStart: "Watch Society Profile",
+                btnContinue: "Continue to Proposals",
+                docTitle: "Documentation for the INVESTOR",
+                proposal1Title: "Main Proposal",
+                proposal1Desc: "Detailed commercial proposal. Project overview.",
+                proposal2Title: "Investment Proposal",
+                proposal2Desc: "Formal document regarding strategic alliance.",
+                btnView: "View Document",
+                btnBack: "Back to Menu"
+            }
+        };
+
+        const welcomeSection = document.getElementById('welcome-section');
+        const videoOverlay = document.getElementById('video-overlay');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const videoPlayer = document.getElementById('societyVideo');
+        const iframeOverlay = document.getElementById('iframe-overlay');
+        const contentFrame = document.getElementById('content-frame');
+        const langSelect = document.getElementById('langSelect');
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+        }
+
+        langSelect.addEventListener('change', (e) => changeLanguage(e.target.value));
+
+        // FUNCIÓN CRÍTICA CORREGIDA
+        function startPresentation() {
+            welcomeSection.style.display = 'none';
+            videoOverlay.style.display = 'flex';
+            
+            // Forzamos la carga y reproducción
+            videoPlayer.load();
+            const playPromise = videoPlayer.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("El navegador bloqueó el inicio automático. Se requiere clic manual en el play.");
+                    // Si falla, al menos mostramos los controles para que el inversor le dé al play
+                });
+            }
+        }
+
+        function finishVideo() {
+            videoPlayer.pause();
+            videoOverlay.style.display = 'none';
+            dashboardSection.style.display = 'block';
+        }
+
+        document.getElementById('btn-start').addEventListener('click', startPresentation);
+        document.getElementById('btn-continue').addEventListener('click', finishVideo);
+        document.getElementById('card-proposal1').addEventListener('click', () => { contentFrame.src = 'principal.html'; iframeOverlay.style.display = 'flex'; });
+        document.getElementById('card-proposal2').addEventListener('click', () => { contentFrame.src = 'proposal.html'; iframeOverlay.style.display = 'flex'; });
+        document.getElementById('btn-back').addEventListener('click', () => { iframeOverlay.style.display = 'none'; contentFrame.src = ''; });
+        videoPlayer.addEventListener('ended', finishVideo);
+
+        // Iniciar en español
+        changeLanguage('es');
+    </script>
+</body>
+</html>
